@@ -82,7 +82,7 @@
     position: relative;
     padding: 0 1.5rem;
     border-top: 0;
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 0;
     box-shadow: none;
   }
 
@@ -103,9 +103,7 @@
   }
 
   .navegacao__link--ativo::after {
-    right: 0.9rem;
-    left: 0.9rem;
-    height: 0.18rem;
+    display: none;
   }
 
   .navegacao__icone {
