@@ -1,0 +1,115 @@
+.navegacao {
+  position: fixed;
+  z-index: 10;
+  inset: auto 0 0;
+  padding: 0.35rem 0.5rem max(0.35rem, env(safe-area-inset-bottom));
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  box-shadow: 0 -0.25rem 1rem rgb(39 65 82 / 8%);
+}
+
+.navegacao--desktop { display: none; }
+
+.navegacao__lista {
+  display: grid;
+  width: min(100%, 52rem);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.navegacao__item { min-width: 0; }
+
+.navegacao__link {
+  position: relative;
+  display: flex;
+  min-height: 4rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.35rem 0.1rem;
+  color: var(--color-muted);
+  font-size: clamp(0.62rem, 2.5vw, 0.78rem);
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.navegacao__link:hover {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.navegacao__link--ativo {
+  color: var(--color-primary);
+  font-weight: 800;
+}
+
+.navegacao__link--ativo::after {
+  position: absolute;
+  right: 15%;
+  bottom: 0;
+  left: 15%;
+  height: 0.2rem;
+  border-radius: 999px;
+  background: var(--color-primary);
+  content: '';
+}
+
+.navegacao__icone {
+  width: 1.55rem;
+  height: 1.55rem;
+  flex: 0 0 auto;
+}
+
+.navegacao__link:focus-visible {
+  z-index: 1;
+  outline: 3px solid rgb(41 125 186 / 35%);
+  outline-offset: -2px;
+  border-radius: var(--radius-sm);
+}
+
+@media (min-width: 721px) {
+  .navegacao--mobile { display: none; }
+
+  .navegacao--desktop { display: block; }
+
+  .navegacao {
+    position: relative;
+    padding: 0 1.5rem;
+    border-top: 0;
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: none;
+  }
+
+  .navegacao__lista {
+    width: min(100%, 72rem);
+    grid-template-columns: repeat(5, auto);
+    justify-content: end;
+    gap: 0.5rem;
+  }
+
+  .navegacao__link {
+    min-height: 3.75rem;
+    flex-direction: row;
+    gap: 0.5rem;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+
+  .navegacao__link--ativo::after {
+    right: 0.9rem;
+    left: 0.9rem;
+    height: 0.18rem;
+  }
+
+  .navegacao__icone {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+}
