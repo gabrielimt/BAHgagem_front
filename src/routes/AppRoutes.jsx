@@ -1,7 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Header from '../components/Header/Header.jsx'
 import Navegacao from '../components/Navegacao/Navegacao.jsx'
-import Catalogo from '../layouts/Catalogo.jsx'
+import Catalogo from '../layouts/Catalogo/Catalogo.jsx'
 import CriarRoteiro from '../layouts/CriarRoteiro.jsx'
 import DetalhesDestino from '../layouts/DetalhesDestino.jsx'
 import Inicio from '../layouts/Inicio.jsx'
