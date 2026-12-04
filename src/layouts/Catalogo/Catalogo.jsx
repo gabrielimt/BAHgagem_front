@@ -150,6 +150,12 @@ const lugares = [
 
 export default function Catalogo() {
   const categorias = [...new Set(lugares.map((lugar) => lugar.categoria))]
+  const contagensPorCategoria = Object.fromEntries(
+    categorias.map((categoria) => [
+      categoria,
+      lugares.filter((lugar) => lugar.categoria === categoria).length,
+    ]),
+  )
   const [categoriasSelecionadas, setCategoriasSelecionadas] = useState([])
   const [busca, setBusca] = useState('')
   const [ordenacao, setOrdenacao] = useState('padrao')
@@ -195,6 +201,7 @@ export default function Catalogo() {
             <div className="catalog-actions">
               <Filtro
                 opcoes={categorias}
+                contagens={contagensPorCategoria}
                 selecionadas={categoriasSelecionadas}
                 aoAlternar={alternarCategoria}
                 aoLimpar={() => setCategoriasSelecionadas([])}

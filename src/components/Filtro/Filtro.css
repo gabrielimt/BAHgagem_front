@@ -41,6 +41,7 @@
 .catalog-filter-checkbox { display: grid; width: 1.15rem; height: 1.15rem; flex: 0 0 auto; place-items: center; color: white; background: white; border: 1.5px solid var(--color-border); border-radius: 0.3rem; }
 .catalog-filter-option input:checked + .catalog-filter-checkbox { background: var(--color-primary); border-color: var(--color-primary); }
 .catalog-filter-option input:focus-visible + .catalog-filter-checkbox { outline: 3px solid rgb(41 125 186 / 30%); outline-offset: 2px; }
+.catalog-filter-count { margin-left: auto; color: var(--color-muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
 
 @media (prefers-reduced-motion: reduce) {
   .catalog-filter-trigger, .catalog-filter-chevron { transition: none; }

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Check, ChevronDown, SlidersHorizontal } from 'lucide-react'
 import './Filtro.css'
 
-export default function Filtro({ opcoes, selecionadas, aoAlternar, aoLimpar }) {
+export default function Filtro({ opcoes, contagens, selecionadas, aoAlternar, aoLimpar }) {
   const [aberto, setAberto] = useState(false)
   const filtroRef = useRef(null)
 
@@ -64,6 +64,7 @@ export default function Filtro({ opcoes, selecionadas, aoAlternar, aoLimpar }) {
                     {marcado && <Check size={14} />}
                   </span>
                   <span>{opcao}</span>
+                  <span className="catalog-filter-count">({contagens[opcao] ?? 0})</span>
                 </label>
               )
             })}
