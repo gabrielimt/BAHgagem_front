@@ -1,0 +1,18 @@
+.catalog-search {
+  display: flex;
+  min-width: 0;
+  min-height: 3rem;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.5rem 0.9rem;
+  color: var(--color-muted);
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0.3rem 1rem rgb(52 47 38 / 5%);
+}
+.catalog-search svg { flex: 0 0 auto; color: var(--color-primary); }
+.catalog-search input { width: 100%; min-width: 0; padding: 0.25rem 0; color: var(--color-brown); background: transparent; border: 0; outline: 0; }
+.catalog-search input::placeholder { color: #849097; }
+.catalog-search:focus-within { border-color: var(--color-primary); outline: 3px solid rgb(41 125 186 / 18%); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); border: 0; }
