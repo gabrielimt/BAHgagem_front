@@ -1,0 +1,22 @@
+.load-more-wrap { display: flex; justify-content: center; margin-top: 1.75rem; }
+.load-more-button {
+  display: inline-flex;
+  min-height: 2.9rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.15rem;
+  color: var(--color-primary);
+  background: white;
+  border: 1px solid var(--color-primary);
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 800;
+  transition: color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+.load-more-button:hover { color: white; background: var(--color-primary); transform: translateY(-1px); }
+.load-more-button:focus-visible { outline: 3px solid rgb(41 125 186 / 30%); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .load-more-button { transition: none; }
+}
