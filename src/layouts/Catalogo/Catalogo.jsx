@@ -1,4 +1,7 @@
+import { useState } from 'react'
 import CardDestino from '../../components/CardDestino/CardDestino.jsx'
+import Filtro from '../../components/Filtro/Filtro.jsx'
+import Pesquisa from '../../components/Pesquisa/Pesquisa.jsx'
 import './Catalogo.css'
 
 const lugares = [
@@ -61,6 +64,24 @@ const lugares = [
 ]
 
 export default function Catalogo() {
+  const categorias = [...new Set(lugares.map((lugar) => lugar.categoria))]
+  const [categoriasSelecionadas, setCategoriasSelecionadas] = useState([])
+  const [busca, setBusca] = useState('')
+  const lugaresFiltrados = lugares.filter((lugar) => {
+    const correspondeCategoria = categoriasSelecionadas.length === 0 || categoriasSelecionadas.includes(lugar.categoria)
+    const textoLugar = `${lugar.nome} ${lugar.local} ${lugar.categoria} ${lugar.descricao}`.toLocaleLowerCase('pt-BR')
+    const correspondeBusca = textoLugar.includes(busca.trim().toLocaleLowerCase('pt-BR'))
+    return correspondeCategoria && correspondeBusca
+  })
+
+  function alternarCategoria(categoria) {
+    setCategoriasSelecionadas((selecionadas) => (
+      selecionadas.includes(categoria)
+        ? selecionadas.filter((item) => item !== categoria)
+        : [...selecionadas, categoria]
+    ))
+  }
+
   return (
     <main className="catalog-page">
       <div className="catalog-container">
@@ -72,19 +93,32 @@ export default function Catalogo() {
         </header>
 
         <section className="catalog-results" aria-labelledby="catalog-results-title">
+          <div className="catalog-tools">
+            <Pesquisa valor={busca} aoAlterar={setBusca} />
+            <Filtro
+              opcoes={categorias}
+              selecionadas={categoriasSelecionadas}
+              aoAlternar={alternarCategoria}
+              aoLimpar={() => setCategoriasSelecionadas([])}
+            />
+          </div>
           <div className="catalog-results-heading">
             <div>
               <p className="catalog-eyebrow">Inspire-se</p>
               <h2 id="catalog-results-title">Lugares para conhecer</h2>
             </div>
-            <span className="catalog-count">{lugares.length} lugares</span>
+            <span className="catalog-count">{lugaresFiltrados.length} lugares</span>
           </div>
 
-          <div className="catalog-grid">
-            {lugares.map((lugar) => (
-              <CardDestino key={lugar.id} destino={lugar} />
-            ))}
-          </div>
+          {lugaresFiltrados.length > 0 ? (
+            <div className="catalog-grid">
+              {lugaresFiltrados.map((lugar) => (
+                <CardDestino key={lugar.id} destino={lugar} />
+              ))}
+            </div>
+          ) : (
+            <p className="catalog-no-results">Nenhum lugar encontrado. Tente outra busca ou ajuste os filtros.</p>
+          )}
         </section>
       </div>
     </main>
