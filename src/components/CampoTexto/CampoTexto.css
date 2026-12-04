@@ -1,0 +1,29 @@
+.campo-texto { display: flex; flex-direction: column; gap: 0.45rem; }
+
+.campo-texto__rotulo {
+  color: var(--color-brown);
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.campo-texto__ajuda {
+  margin: -0.15rem 0 0.25rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.campo-texto__controle {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.85rem 1rem;
+  color: var(--color-brown);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font: inherit;
+}
+
+textarea.campo-texto__controle { min-height: 10rem; resize: vertical; }
+.campo-texto__controle::placeholder { color: var(--color-muted); opacity: 0.8; }
+.campo-texto__controle:focus-visible { outline: 3px solid rgb(41 125 186 / 30%); outline-offset: 2px; }

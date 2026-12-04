@@ -1,0 +1,36 @@
+.botao-acao {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 800;
+  line-height: 1.2;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.botao-acao svg { width: 1.15rem; height: 1.15rem; }
+.botao-acao:hover:not(:disabled) { transform: translateY(-1px); }
+.botao-acao:focus-visible { outline: 3px solid rgb(41 125 186 / 35%); outline-offset: 3px; }
+
+.botao-acao--primario { color: #fff; background: var(--color-primary); }
+.botao-acao--primario:hover:not(:disabled) { background: #21699e; }
+.botao-acao--primario:disabled {
+  color: #fff;
+  background: #aebdca;
+  cursor: not-allowed;
+}
+
+.botao-acao--secundario {
+  color: var(--color-primary);
+  background: transparent;
+  border-color: var(--color-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .botao-acao { transition: none; }
+}
